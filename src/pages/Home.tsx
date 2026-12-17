@@ -1,31 +1,22 @@
 import SEOHead from '../components/SEOHead';
 import Header from '../components/Header';
 import HeroSection from '../components/HeroSection';
-import StatsSection from '../components/StatsSection';
 import ServicesSection from '../components/ServicesSection';
+import WhyUsSection from '../components/WhyUsSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import ContactSection from '../components/ContactSection';
-import SEOContent from '../components/SEOContent';
 import Footer from '../components/Footer';
 
 export default function Home() {
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      background: 'linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%)',
-      width: '100vw',
-      maxWidth: '100%',
-      overflowX: 'hidden',
-      position: 'relative'
-    }}>
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <SEOHead />
       <Header />
       <HeroSection />
-      <StatsSection />
       <ServicesSection />
+      <WhyUsSection />
       <TestimonialsSection />
       <ContactSection />
-      <SEOContent />
       <Footer />
     </div>
   );

@@ -1,108 +1,107 @@
-import React, { useState } from 'react';
-import { Phone, MessageCircle, Facebook, MapPin } from 'lucide-react';
+import React from 'react';
 import { contactInfo } from '../data/constants';
-import { openSmartNavigation } from '../utils/navigation';
-import NavigationModal from './NavigationModal';
 
-const ContactSection: React.FC = () => {
-  const [showNavigationModal, setShowNavigationModal] = useState(false);
+export interface ContactSectionProps {
+  onOpenLocation?: () => void;
+}
 
-  // Smart navigation function that detects device and provides app choice
-  const handleNavigation = () => {
-    const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    const isRealDevice = isMobile && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1');
-    
-    if (isRealDevice) {
-      // On real mobile devices, use the smart navigation
-      openSmartNavigation(contactInfo.address);
-    } else {
-      // On desktop/dev tools, show the modal
-      setShowNavigationModal(true);
-    }
-  };
-
-  const contactMethods = [
-    { 
-      icon: Phone, 
-      title: 'טלפון', 
-      subtitle: '054-493-3286', 
-      action: () => window.open(`tel:${contactInfo.phone}`, '_self'), 
-      bg: '#16a34a' 
-    },
-    { 
-      icon: MessageCircle, 
-      title: 'וואטסאפ', 
-      subtitle: 'שלח הודעה', 
-      action: () => window.open(contactInfo.whatsapp, '_blank'), 
-      bg: '#16a34a' 
-    },
-    { 
-      icon: Facebook, 
-      title: 'פייסבוק', 
-      subtitle: 'Messenger', 
-      action: () => window.open(contactInfo.facebook, '_blank'), 
-      bg: '#2563eb' 
-    },
-    { 
-      icon: MapPin, 
-      title: 'מיקום', 
-      subtitle: contactInfo.address, 
-      action: handleNavigation, 
-      bg: '#7c3aed' 
-    }
-  ];
-
+const ContactSection: React.FC<ContactSectionProps> = ({ onOpenLocation }) => {
   return (
-    <>
-      <section id="contact" style={{ padding: '5rem 0', background: 'linear-gradient(135deg, #2563eb, #1e40af)', color: 'white' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <h2 style={{ fontSize: 'clamp(1.875rem, 4vw, 2.5rem)', fontWeight: 'bold', marginBottom: '1rem' }}>
-             אתם גם רוצים שנעזור לכם לחייך?
-            </h2>
-            <p style={{ fontSize: '1.25rem', color: '#dbeafe' }}>צרו קשר בכל דרך שנוחה לכם</p>
-          </div>
-          <div className="grid grid-cols-4">
-            {contactMethods.map((contact, index) => (
-              <div 
-                key={index} 
-                className="card"
-                style={{ 
-                  padding: '1.5rem', 
-                  textAlign: 'center', 
-                  background: 'rgba(255, 255, 255, 0.1)', 
-                  backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  cursor: 'pointer'
-                }}
-                onClick={contact.action}
-              >
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  background: contact.bg,
-                  borderRadius: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1rem'
-                }}>
-                  <contact.icon size={24} color="white" />
-                </div>
-                <h3 style={{ fontWeight: 'bold', fontSize: '1.125rem', marginBottom: '0.5rem' }}>{contact.title}</h3>
-                <p style={{ color: '#dbeafe' }}>{contact.subtitle}</p>
-              </div>
-            ))}
-          </div>
+    <section
+      id="contact"
+      className="px-page-margin py-section lg:py-section-lg lg:px-gutter-xl bg-light-surface-container-low border-t border-light-outline-variant"
+    >
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-gutter-lg lg:gap-gutter-xl">
+        <div className="flex flex-col gap-gutter-xs lg:gap-gutter-sm max-w-prose">
+          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+            אתם גם רוצים שנעזור לכם לחייך?
+          </h2>
+          <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant">
+            צרו קשר בכל דרך שנוחה לכם — זמינים בימים א&apos;-ה&apos; בין השעות 8:00-18:00.
+          </p>
         </div>
-      </section>
-      
-      <NavigationModal 
-        isOpen={showNavigationModal}
-        onClose={() => setShowNavigationModal(false)}
-        address={contactInfo.address}
-      />
-    </>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-sm lg:gap-gutter-md">
+          <a
+            href={`tel:${contactInfo.phone}`}
+            className="h-full min-h-[56px] flex flex-row sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-gutter-sm p-gutter-md lg:p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          >
+            <span className="flex items-center gap-gutter-sm">
+              <span
+                className="material-symbols-outlined text-title-lg text-light-primary"
+                aria-hidden="true"
+              >
+                call
+              </span>
+              <span className="font-headline text-title-md text-light-on-surface">טלפון</span>
+            </span>
+            <span
+              className="font-body text-body-md text-light-primary sm:text-light-on-surface-variant tabular-nums"
+              dir="ltr"
+            >
+              {contactInfo.phoneDisplay}
+            </span>
+          </a>
+
+          <a
+            href={contactInfo.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-full min-h-[56px] flex flex-row sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-gutter-sm p-gutter-md lg:p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          >
+            <span className="flex items-center gap-gutter-sm">
+              <span
+                className="material-symbols-outlined text-title-lg text-light-secondary"
+                aria-hidden="true"
+              >
+                chat
+              </span>
+              <span className="font-headline text-title-md text-light-on-surface">וואטסאפ</span>
+            </span>
+            <span className="font-body text-body-md text-light-secondary sm:text-light-on-surface-variant">
+              שלח הודעה מהירה
+            </span>
+          </a>
+
+          <a
+            href={contactInfo.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-full min-h-[56px] flex flex-row sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-gutter-sm p-gutter-md lg:p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          >
+            <span className="flex items-center gap-gutter-sm">
+              <span
+                className="material-symbols-outlined text-title-lg text-light-primary"
+                aria-hidden="true"
+              >
+                forum
+              </span>
+              <span className="font-headline text-title-md text-light-on-surface">פייסבוק</span>
+            </span>
+            <span className="font-body text-body-md text-light-on-surface-variant">Messenger</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={onOpenLocation}
+            className="h-full min-h-[56px] text-right flex flex-row sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-gutter-sm p-gutter-md lg:p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          >
+            <span className="flex items-center gap-gutter-sm">
+              <span
+                className="material-symbols-outlined text-title-lg text-light-primary"
+                aria-hidden="true"
+              >
+                location_on
+              </span>
+              <span className="font-headline text-title-md text-light-on-surface">מיקום</span>
+            </span>
+            <span className="font-body text-body-md text-light-on-surface-variant">
+              {contactInfo.address}
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
   );
 };
 
