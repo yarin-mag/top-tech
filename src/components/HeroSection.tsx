@@ -42,7 +42,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLocation }) => {
             </h1>
 
             <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-              מעבדת שיניים טופ-טק ברחובות — מובילה באיכות, בדיוק ובשירות אישי בתחום תותבות השיניים. תותבות חדשות באותו היום ותיקונים תוך חצי שעה.
+              מעבדת שיניים טופ-טק ברחובות — מובילה באיכות, בדיוק ובשירות אישי בתחום תותבות השיניים. ייצור תותבת שיניים חדשה, תיקון וריפוד תותבות למטופלים פרטיים ולמרפאות שיניים.
             </p>
           </div>
 

@@ -4,8 +4,11 @@ Allow: /
 # Sitemap
 Sitemap: https://www.top-tech-lab.net/sitemap.xml
 
-# Allow all search engines
+# Search Engines
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
@@ -23,24 +26,30 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# AI Crawlers (AEO — Answer Engine Optimization)
+# AI Search & Answer Engines (AEO / GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: Applebot
+Allow: /
+
+User-agent: CCBot
 Allow: /

@@ -10,6 +10,7 @@ const navLinks = [
   { href: '#services', label: 'שירותים' },
   { href: '#why-us', label: 'למה אנחנו' },
   { href: '#testimonials', label: 'המלצות' },
+  { href: '#faq', label: 'שאלות נפוצות' },
   { href: '#contact', label: 'צור קשר' },
 ];
 
