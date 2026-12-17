@@ -1,82 +1,84 @@
 import React, { useState } from 'react';
-import { Award, Phone, MapPin, Clock } from 'lucide-react';
-import { companyInfo } from '../data/constants';
+import { companyInfo, contactInfo } from '../data/constants';
 import AccessibilityModal from './AccessibilityModal';
 
 const Footer: React.FC = () => {
   const [showAccessibility, setShowAccessibility] = useState(false);
 
   return (
-    <footer style={{ background: '#111827', color: 'white', padding: '3rem 0' }}>
-      <div className="container">
-        <div className="grid grid-cols-3">
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{
-                width: '40px',
-                height: '40px',
-                background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                <Award size={24} color="white" />
-              </div>
-              <span style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>{companyInfo.name}</span>
-            </div>
-            <p style={{ color: '#9ca3af' }}>
+    <footer className="bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-lg lg:py-section lg:px-gutter-xl">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-gutter-md lg:gap-gutter-lg">
+        <div className="hidden lg:grid lg:grid-cols-12 gap-gutter-lg">
+          <div className="col-span-6 flex flex-col gap-gutter-sm">
+            <span className="font-headline text-title-lg text-light-on-surface">
+              {companyInfo.name}
+            </span>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
               {companyInfo.description}
             </p>
           </div>
-          <div>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', marginBottom: '1rem' }}>שירותים</h3>
-            <ul style={{ listStyle: 'none', color: '#9ca3af' }}>
-              <li style={{ marginBottom: '0.5rem' }}>שיניים תותבות חדשות</li>
-              <li style={{ marginBottom: '0.5rem' }}>תיקון שיניים תותבות</li>
-              <li style={{ marginBottom: '0.5rem' }}>ריפוד תותבות</li>
-            </ul>
+
+          <div className="col-span-3 flex flex-col gap-gutter-xs">
+            <span className="font-headline text-title-md text-light-on-surface">שירותים</span>
+            <a
+              href="#services"
+              className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+            >
+              תותבות שיניים חדשות
+            </a>
+            <a
+              href="#services"
+              className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+            >
+              תיקון שיניים תותבות
+            </a>
+            <a
+              href="#services"
+              className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+            >
+              ריפוד תותבות
+            </a>
           </div>
-          <div>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', marginBottom: '1rem' }}>צור קשר</h3>
-            <ul style={{ listStyle: 'none', color: '#9ca3af' }}>
-              <li style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <Phone size={16} style={{ marginLeft: '0.5rem' }} />
-                054-493-3286
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <MapPin size={16} style={{ marginLeft: '0.5rem' }} />
-                רחובות, בית הפועלים 6
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <Clock size={16} style={{ marginLeft: '0.5rem' }} />
-                א'-ה' 8:00-18:00
-              </li>
-            </ul>
+
+          <div className="col-span-3 flex flex-col gap-gutter-xs">
+            <span className="font-headline text-title-md text-light-on-surface">פרטי קשר</span>
+            <a
+              href={`tel:${contactInfo.phone}`}
+              className="self-start font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+              dir="ltr"
+            >
+              {contactInfo.phoneDisplay}
+            </a>
+            <span className="font-body text-body-md text-light-on-surface-variant">
+              {contactInfo.address}
+            </span>
+            <span className="font-body text-body-md text-light-on-surface-variant">
+              {contactInfo.hoursLabel}
+            </span>
           </div>
         </div>
-        <div style={{
-          borderTop: '1px solid #374151',
-          marginTop: '2rem',
-          paddingTop: '2rem',
-          textAlign: 'center',
-          color: '#9ca3af'
-        }}>
-          <p>&copy; {new Date().getFullYear()} {companyInfo.name}. כל הזכויות שמורות.</p>
+
+        <div className="lg:pt-gutter-lg lg:border-t lg:border-light-outline-variant flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-sm lg:gap-gutter-md">
+          <span className="font-body text-label-md text-light-on-surface-variant">
+            &copy; {new Date().getFullYear()} {companyInfo.name}. כל הזכויות שמורות.
+          </span>
           <button
+            id="btn-a11y-statement"
+            type="button"
             onClick={() => setShowAccessibility(true)}
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              color: '#9ca3af', marginTop: '0.5rem',
-              fontSize: '0.875rem', textDecoration: 'underline',
-              padding: 0
-            }}
+            className="self-start lg:self-auto inline-flex items-center gap-gutter-xs min-h-[48px] lg:px-gutter-md rounded-full text-light-primary font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
-            הצהרת נגישות
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              accessibility_new
+            </span>
+            <span>הצהרת נגישות</span>
           </button>
         </div>
-        {showAccessibility && <AccessibilityModal onClose={() => setShowAccessibility(false)} />}
       </div>
+
+      {showAccessibility && (
+        <AccessibilityModal onClose={() => setShowAccessibility(false)} />
+      )}
     </footer>
   );
 };
