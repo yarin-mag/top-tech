@@ -49,12 +49,21 @@ export interface AccessibilityToolbarProps {
 }
 
 const AccessibilityToolbar: React.FC<AccessibilityToolbarProps> = ({ isOpen }) => {
-  const [state, setState] = useState<AccessibilityState>(loadInitialState);
+  const [state, setState] = useState<AccessibilityState>(DEFAULT_STATE);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    const initial = loadInitialState();
+    setState(initial);
+    applyDocumentClasses(initial);
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     applyDocumentClasses(state);
     saveState(state);
-  }, [state]);
+  }, [state, hydrated]);
 
   const toggleOption = (key: keyof AccessibilityState) => {
     setState((prev) => {

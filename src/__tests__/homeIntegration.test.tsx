@@ -38,12 +38,12 @@ describe('Full Home Page Integration, WhatsAppWidget & AccessibilityModal', () =
 
     fireEvent.click(screen.getByRole('button', { name: 'תיקון תותבת' }));
     const input = screen.getByPlaceholderText('כתבו הודעה קצרה...') as HTMLInputElement;
-    expect(input.value).toBe('שלום, אשמח לברר לגבי תיקון תותבת תוך חצי שעה');
+    expect(input.value).toBe('שלום, אשמח לברר לגבי תיקון תותבת שיניים');
 
     fireEvent.click(screen.getByRole('button', { name: /שלח בוואטסאפ/ }));
     expect(openSpy).toHaveBeenCalledWith(
       `https://wa.me/972544933286?text=${encodeURIComponent(
-        'שלום, אשמח לברר לגבי תיקון תותבת תוך חצי שעה'
+        'שלום, אשמח לברר לגבי תיקון תותבת שיניים'
       )}`,
       '_blank',
       'noopener,noreferrer'

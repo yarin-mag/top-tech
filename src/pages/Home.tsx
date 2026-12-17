@@ -6,6 +6,7 @@ import HeroSection from '../components/HeroSection';
 import ServicesSection from '../components/ServicesSection';
 import WhyUsSection from '../components/WhyUsSection';
 import TestimonialsSection from '../components/TestimonialsSection';
+import FaqSection from '../components/FaqSection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import NavigationModal from '../components/NavigationModal';
@@ -49,6 +50,7 @@ export default function Home() {
         <ServicesSection />
         <WhyUsSection />
         <TestimonialsSection />
+        <FaqSection />
         <ContactSection onOpenLocation={handleOpenLocation} />
       </main>
 

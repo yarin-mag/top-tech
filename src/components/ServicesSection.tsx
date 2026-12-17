@@ -10,7 +10,7 @@ const ServicesSection: React.FC = () => {
             השירותים שלנו
           </h2>
           <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant">
-            פתרונות מתקדמים ומקצועיים לכל צרכי התותבות — בשירות מהיר, אמין ומותאם אישית.
+            פתרונות מתקדמים ומקצועיים לכל צרכי התותבות — בשירות אמין, מדויק ומותאם אישית למטופלים פרטיים ולמרפאות שיניים.
           </p>
         </div>
 

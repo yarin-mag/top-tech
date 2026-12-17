@@ -41,7 +41,7 @@ describe('Stitch Sections & NavigationModal', () => {
     }
   });
 
-  it('renders numbered 1-2-3 ServicesSection without turnaround chips and WhyUsSection cards', () => {
+  it('renders numbered 1-2-3 ServicesSection WITHOUT turnaround chips and renders WhyUsSection cards', () => {
     render(
       <>
         <ServicesSection />
