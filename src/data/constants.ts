@@ -1,6 +1,5 @@
 export interface ServiceItem {
   step: number;
-  badge: string;
   title: string;
   description: string;
 }
@@ -31,21 +30,18 @@ export interface WhatsAppTopic {
 export const services: ServiceItem[] = [
   {
     step: 1,
-    badge: 'באותו היום',
     title: 'תותבות שיניים חדשות',
     description:
       'תותבות שיניים חדשות בהתאמה אישית ומדויקת, מחומרים איכותיים ובמראה טבעי — באספקה באותו היום.',
   },
   {
     step: 2,
-    badge: 'תוך חצי שעה',
     title: 'תיקון תותבות',
     description:
       'תיקון שברים, סדקים והשלמת שיניים בתותבת תוך חצי שעה בלבד, כדי שתוכלו לחזור לשגרה מיד.',
   },
   {
     step: 3,
-    badge: 'במקום',
     title: 'ריפודי תותבות',
     description:
       'ריפוד תותבות במקום להתאמה מחודשת למבנה החניכיים, למניעת תזוזה ולנוחות מרבית בדיבור ובאכילה.',

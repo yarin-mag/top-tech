@@ -41,7 +41,7 @@ describe('Stitch Sections & NavigationModal', () => {
     }
   });
 
-  it('renders numbered 1-2-3 ServicesSection with turnaround badges and WhyUsSection cards', () => {
+  it('renders numbered 1-2-3 ServicesSection without turnaround chips and WhyUsSection cards', () => {
     render(
       <>
         <ServicesSection />
@@ -53,9 +53,9 @@ describe('Stitch Sections & NavigationModal', () => {
     expect(screen.getByText('1')).toBeInTheDocument();
     expect(screen.getByText('2')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
-    expect(screen.getByText('באותו היום')).toBeInTheDocument();
-    expect(screen.getByText('תוך חצי שעה')).toBeInTheDocument();
-    expect(screen.getByText('במקום')).toBeInTheDocument();
+    expect(screen.queryByText('באותו היום')).not.toBeInTheDocument();
+    expect(screen.queryByText('תוך חצי שעה')).not.toBeInTheDocument();
+    expect(screen.queryByText('במקום')).not.toBeInTheDocument();
 
     expect(screen.getByText('למה לבחור במעבדת שיניים טופ-טק?')).toBeInTheDocument();
     expect(screen.getByText('פסיה שמעוני')).toBeInTheDocument();
