@@ -17,7 +17,11 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onOpenLocation }) => {
             אתם גם רוצים שנעזור לכם לחייך?
           </h2>
           <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant">
-            צרו קשר בכל דרך שנוחה לכם — זמינים בימים א&apos;-ה&apos; בין השעות 8:00-18:00.
+            צרו קשר בכל דרך שנוחה לכם — זמינים בימים א&apos;-ה&apos; בין השעות{' '}
+            <span className="tabular-nums" dir="ltr">
+              {contactInfo.hours}
+            </span>
+            .
           </p>
         </div>
 

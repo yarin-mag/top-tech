@@ -21,7 +21,7 @@ const ServicesSection: React.FC = () => {
               className="h-full flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm"
             >
               <div className="flex flex-col gap-gutter-sm lg:gap-gutter-md">
-                <header className="flex items-center justify-between gap-gutter-sm">
+                <div className="flex items-center justify-between gap-gutter-sm">
                   <span
                     className="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md tabular-nums"
                     dir="ltr"
@@ -31,7 +31,7 @@ const ServicesSection: React.FC = () => {
                   <span className="inline-flex items-center h-8 px-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
                     {service.badge}
                   </span>
-                </header>
+                </div>
                 <div className="flex flex-col gap-gutter-xs">
                   <h3 className="font-headline text-title-lg text-light-on-surface">
                     {service.title}

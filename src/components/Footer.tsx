@@ -6,7 +6,7 @@ const Footer: React.FC = () => {
   const [showAccessibility, setShowAccessibility] = useState(false);
 
   return (
-    <footer className="bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-lg lg:py-section lg:px-gutter-xl">
+    <footer className="bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin pt-gutter-lg pb-24 lg:pt-section lg:pb-28 lg:px-gutter-xl">
       <div className="max-w-[1200px] mx-auto flex flex-col gap-gutter-md lg:gap-gutter-lg">
         <div className="hidden lg:grid lg:grid-cols-12 gap-gutter-lg">
           <div className="col-span-6 flex flex-col gap-gutter-sm">
@@ -53,7 +53,10 @@ const Footer: React.FC = () => {
               {contactInfo.address}
             </span>
             <span className="font-body text-body-md text-light-on-surface-variant">
-              {contactInfo.hoursLabel}
+              א&apos;-ה&apos;{' '}
+              <span className="tabular-nums" dir="ltr">
+                {contactInfo.hours}
+              </span>
             </span>
           </div>
         </div>

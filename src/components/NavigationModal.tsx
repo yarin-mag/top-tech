@@ -10,6 +10,8 @@ export interface NavigationModalProps {
 const NavigationModal: React.FC<NavigationModalProps> = ({ isOpen, onClose, address }) => {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -20,7 +22,7 @@ const NavigationModal: React.FC<NavigationModalProps> = ({ isOpen, onClose, addr
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -29,7 +31,7 @@ const NavigationModal: React.FC<NavigationModalProps> = ({ isOpen, onClose, addr
       document.removeEventListener('keydown', handleKeyDown);
       openerRef.current?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

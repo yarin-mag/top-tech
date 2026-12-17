@@ -63,7 +63,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLocation }) => {
             <div className="grid grid-cols-2 gap-gutter-sm">
               <a
                 href={`tel:${contactInfo.phone}`}
-                className="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                className="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   call
@@ -117,7 +117,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLocation }) => {
                 className="p-gutter-md lg:p-0 rounded-lg lg:rounded-none bg-light-surface-container-lowest lg:bg-transparent border lg:border-0 border-light-outline-variant flex flex-col gap-gutter-xs"
               >
                 <span
-                  className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary tabular-nums"
+                  className="text-right font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary tabular-nums"
                   dir="ltr"
                 >
                   {stat.number}
@@ -130,7 +130,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLocation }) => {
 
             <div className="hidden lg:flex flex-col gap-gutter-xs">
               <span
-                className="font-headline text-title-lg text-light-on-surface tabular-nums"
+                className="text-right font-headline text-title-lg text-light-on-surface tabular-nums"
                 dir="ltr"
               >
                 {contactInfo.hours}

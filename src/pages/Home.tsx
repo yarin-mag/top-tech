@@ -36,11 +36,13 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
       <SEOHead />
-      <AccessibilityToolbar isOpen={isA11yOpen} />
-      <Header
-        isA11yOpen={isA11yOpen}
-        onToggleA11y={() => setIsA11yOpen((prev) => !prev)}
-      />
+      <div className="sticky top-0 z-40">
+        <AccessibilityToolbar isOpen={isA11yOpen} />
+        <Header
+          isA11yOpen={isA11yOpen}
+          onToggleA11y={() => setIsA11yOpen((prev) => !prev)}
+        />
+      </div>
 
       <main id="main-content" className="flex-1">
         <HeroSection onOpenLocation={handleOpenLocation} />

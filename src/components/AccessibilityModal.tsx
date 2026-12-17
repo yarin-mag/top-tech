@@ -8,6 +8,8 @@ export interface AccessibilityModalProps {
 const AccessibilityModal: React.FC<AccessibilityModalProps> = ({ onClose }) => {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -16,7 +18,7 @@ const AccessibilityModal: React.FC<AccessibilityModalProps> = ({ onClose }) => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
     document.addEventListener('keydown', handleKey);
@@ -24,7 +26,7 @@ const AccessibilityModal: React.FC<AccessibilityModalProps> = ({ onClose }) => {
       document.removeEventListener('keydown', handleKey);
       openerRef.current?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div

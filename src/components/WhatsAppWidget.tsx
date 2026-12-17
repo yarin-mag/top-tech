@@ -70,7 +70,10 @@ const WhatsAppWidget: React.FC = () => {
               <div className="flex flex-col">
                 <span className="font-headline text-title-md">טופ-טק בוואטסאפ</span>
                 <span className="font-body text-label-sm opacity-90">
-                  מענה מהיר • {contactInfo.hoursLabel}
+                  מענה מהיר • א&apos;-ה&apos;{' '}
+                  <span className="tabular-nums" dir="ltr">
+                    {contactInfo.hours}
+                  </span>
                 </span>
               </div>
             </div>

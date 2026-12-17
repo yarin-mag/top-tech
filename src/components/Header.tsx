@@ -15,7 +15,7 @@ const navLinks = [
 
 const Header: React.FC<HeaderProps> = ({ isA11yOpen = false, onToggleA11y }) => {
   return (
-    <header className="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <header className="bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div className="max-w-[1200px] mx-auto px-page-margin py-gutter-xs lg:px-gutter-xl lg:py-gutter-md flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
         {/* Brand */}
         <a
@@ -91,7 +91,7 @@ const Header: React.FC<HeaderProps> = ({ isA11yOpen = false, onToggleA11y }) => 
           <a
             href={`tel:${contactInfo.phone}`}
             aria-label={`התקשר למעבדה ${contactInfo.phoneDisplay}`}
-            className="lg:hidden inline-flex items-center justify-center w-[48px] h-[48px] rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            className="lg:hidden inline-flex items-center justify-center w-[48px] h-[48px] rounded-full bg-light-primary text-light-on-primary transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               call
@@ -101,7 +101,7 @@ const Header: React.FC<HeaderProps> = ({ isA11yOpen = false, onToggleA11y }) => 
           {/* Desktop Labeled Call Pill */}
           <a
             href={`tel:${contactInfo.phone}`}
-            className="hidden lg:inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            className="hidden lg:inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               call
