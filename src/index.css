@@ -1,237 +1,106 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Stitch Top-Tech Dental Lab Color Tokens (RGB channels for Tailwind opacity support) */
+:root {
+  --c-primary: 0 55 176; /* #0037B0 */
+  --c-on-primary: 255 255 255; /* #FFFFFF */
+  --c-primary-container: 29 78 216; /* #1D4ED8 */
+  --c-on-primary-container: 202 211 255; /* #CAD3FF */
+  --c-secondary: 0 106 97; /* #006A61 */
+  --c-on-secondary: 255 255 255; /* #FFFFFF */
+  --c-secondary-container: 134 242 228; /* #86F2E4 */
+  --c-on-secondary-container: 0 111 102; /* #006F66 */
+  --c-tertiary: 127 37 0; /* #7F2500 */
+  --c-on-tertiary: 255 255 255; /* #FFFFFF */
+  --c-error: 186 26 26; /* #BA1A1A */
+  --c-on-error: 255 255 255; /* #FFFFFF */
+  --c-background: 248 249 251; /* #F8F9FB */
+  --c-on-background: 25 28 30; /* #191C1E */
+  --c-surface: 248 249 251; /* #F8F9FB */
+  --c-surface-container-lowest: 255 255 255; /* #FFFFFF */
+  --c-surface-container-low: 242 244 246; /* #F2F4F6 */
+  --c-surface-container: 237 238 240; /* #EDEEF0 */
+  --c-surface-container-high: 231 232 234; /* #E7E8EA */
+  --c-on-surface: 25 28 30; /* #191C1E */
+  --c-surface-variant: 224 225 244; /* #E0E1F4 */
+  --c-on-surface-variant: 67 70 85; /* #434655 */
+  --c-outline: 116 118 134; /* #747686 */
+  --c-outline-variant: 196 197 215; /* #C4C5D7 */
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  width: 100vw;
-  max-width: 100%;
+/* High-Contrast Dark Mode Tokens (toggled via Accessibility Toolbar "ניגודיות גבוהה") */
+html.dark {
+  --c-primary: 183 196 255; /* #B7C4FF */
+  --c-on-primary: 0 38 130; /* #002682 */
+  --c-primary-container: 29 78 216; /* #1D4ED8 */
+  --c-on-primary-container: 202 211 255; /* #CAD3FF */
+  --c-secondary: 107 216 203; /* #6BD8CB */
+  --c-on-secondary: 0 55 50; /* #003732 */
+  --c-secondary-container: 41 161 149; /* #29A195 */
+  --c-on-secondary-container: 0 29 26; /* #001D1A */
+  --c-tertiary: 255 181 156; /* #FFB59C */
+  --c-on-tertiary: 92 25 0; /* #5C1900 */
+  --c-error: 255 180 171; /* #FFB4AB */
+  --c-on-error: 105 0 5; /* #690005 */
+  --c-background: 17 20 21; /* #111415 */
+  --c-on-background: 225 226 228; /* #E1E2E4 */
+  --c-surface: 17 20 21; /* #111415 */
+  --c-surface-container-lowest: 12 15 16; /* #0C0F10 */
+  --c-surface-container-low: 25 28 30; /* #191C1E */
+  --c-surface-container: 29 32 34; /* #1D2022 */
+  --c-surface-container-high: 40 42 44; /* #282A2C */
+  --c-on-surface: 225 226 228; /* #E1E2E4 */
+  --c-surface-variant: 67 70 85; /* #434655 */
+  --c-on-surface-variant: 196 197 215; /* #C4C5D7 */
+  --c-outline: 142 144 160; /* #8E90A0 */
+  --c-outline-variant: 67 70 85; /* #434655 */
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
-}
-
-#root {
-  width: 100%;
-  overflow-x: hidden;
-}
-
-/* RTL class for Hebrew text only */
-.rtl-text {
-  direction: rtl;
-  text-align: right;
-}
-
-/* Center RTL text when needed */
-.rtl-text.text-center {
-  text-align: center;
-}
-
-/* Utility classes */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Force full width and prevent overflow */
 html {
-  width: 100vw;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
-body, #root, .container, section, div, header {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-/* Specific container override for mobile */
-.container {
-  width: calc(100vw - 2rem);
-  max-width: 1200px;
-}
-
-/* Ensure all sections don't overflow */
-section {
-  width: 100%;
-  overflow-x: hidden;
-  box-sizing: border-box;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 1rem;
-}
-
-.btn-primary {
-  background: #2563eb;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #1d4ed8;
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: white;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-}
-
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.btn-lg {
-  padding: 1rem 2rem;
-  font-size: 1.125rem;
-}
-
-.card {
-  background: white;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
   overflow: hidden;
-  transition: all 0.3s ease;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
 }
 
-.card:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  transform: translateY(-5px);
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
 }
 
-.grid {
-  display: grid;
-  gap: 2rem;
+[hidden] {
+  display: none !important;
 }
 
-.grid-cols-2 {
-  grid-template-columns: repeat(2, 1fr);
+html.a11y-large-text {
+  font-size: 118%;
 }
 
-.grid-cols-3 {
-  grid-template-columns: repeat(3, 1fr);
+html.a11y-highlight-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
 }
 
-.grid-cols-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 1200px) {
-  .grid-cols-2,
-  .grid-cols-3,
-  .grid-cols-4 {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  
-  .container {
-    padding: 0 1rem;
-    max-width: 100%;
-    width: 100%;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  
-  .btn-lg {
-    padding: 0.875rem 1.5rem;
-    font-size: 1rem;
-    width: 100%;
-    max-width: 320px;
-  }
-  
-  /* Ensure proper spacing on mobile */
-  .py-20 {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 0.75rem;
-    width: calc(100vw - 1.5rem);
-  }
-  
-  .btn-lg {
-    max-width: 280px;
-  }
-}
-
-/* Specific styles for mobile devices like 1080px width */
-@media (max-width: 1080px) and (orientation: portrait) {
-  .container {
-    width: calc(100vw - 2rem);
-    padding: 0 1rem;
-  }
-  
-  /* Make header navigation stack on smaller screens */
-  header .container {
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 0.75rem;
-  }
-  
-  nav {
-    width: 100%;
-    justify-content: center !important;
-    gap: 1.5rem !important;
-  }
-}
-
-.text-center {
-  text-align: center;
-}
-
-.flex {
-  display: flex;
-}
-
-.items-center {
-  align-items: center;
-}
-
-.justify-center {
-  justify-content: center;
-}
-
-.space-x-4 > * + * {
-  margin-left: 1rem;
-}
-
-.mb-4 {
-  margin-bottom: 1rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
-}
-
-.py-20 {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
-
-.px-4 {
-  padding-left: 1rem;
-  padding-right: 1rem;
 }

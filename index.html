@@ -2,12 +2,12 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/tooth-favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico?v=2" />
-    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="icon" href="/tooth-favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#0037B0" />
 
     <!-- Primary SEO -->
     <title>מעבדת שיניים טופ-טק רחובות | תיקון תותבות שיניים, תותבות שיניים חדשות</title>
@@ -41,7 +41,14 @@
     <meta name="twitter:description" content="מעבדת שיניים טופ-טק ברחובות - 40+ שנות ניסיון בתותבות שיניים חדשות, תיקון תותבות וריפוד תותבות." />
     <meta name="twitter:image" content="https://www.top-tech-lab.net/logo512.png" />
 
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Stitch Design System Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
 
     <!-- JSON-LD Structured Data (static — guaranteed to be seen by all crawlers) -->
     <script type="application/ld+json">
@@ -171,8 +178,9 @@
     }
     </script>
   </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+    <noscript>יש להפעיל JavaScript כדי להציג את האתר.</noscript>
     <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

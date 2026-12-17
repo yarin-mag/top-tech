@@ -1,4 +1,3 @@
-import React from 'react';
 import SEOHead from '../components/SEOHead';
 import Header from '../components/Header';
 import HeroSection from '../components/HeroSection';
