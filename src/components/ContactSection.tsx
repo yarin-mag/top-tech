@@ -40,7 +40,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ onOpenLocation }) => {
               <span className="font-headline text-title-md text-light-on-surface">טלפון</span>
             </span>
             <span
-              className="font-body text-body-md text-light-primary sm:text-light-on-surface-variant tabular-nums"
+              className="font-body text-body-md text-light-primary sm:text-light-on-surface-variant tabular-nums whitespace-nowrap"
               dir="ltr"
             >
               {contactInfo.phoneDisplay}

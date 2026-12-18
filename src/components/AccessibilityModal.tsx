@@ -86,7 +86,7 @@ const AccessibilityModal: React.FC<AccessibilityModalProps> = ({ onClose }) => {
             לפניות בנושא נגישות או סיוע בהגעה למעבדה ({contactInfo.address}):{' '}
             <a
               href={`tel:${contactInfo.phone}`}
-              className="tabular-nums font-semibold text-light-primary hover:underline"
+              className="tabular-nums whitespace-nowrap font-semibold text-light-primary hover:underline"
               dir="ltr"
             >
               {contactInfo.phoneDisplay}
