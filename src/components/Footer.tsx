@@ -44,7 +44,7 @@ const Footer: React.FC = () => {
             <span className="font-headline text-title-md text-light-on-surface">פרטי קשר</span>
             <a
               href={`tel:${contactInfo.phone}`}
-              className="self-start font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+              className="self-start font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs tabular-nums whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
               dir="ltr"
             >
               {contactInfo.phoneDisplay}

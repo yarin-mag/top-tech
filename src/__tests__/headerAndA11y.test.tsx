@@ -78,7 +78,7 @@ describe('Header & AccessibilityToolbar', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
-  it('renders skip-to-content link and phone number 054-493-3286 with dir="ltr" and tabular-nums', () => {
+  it('renders skip-to-content link and keeps phone number, brand, WhatsApp, and nav links on 1 line (whitespace-nowrap)', () => {
     render(<HeaderHarness />);
     const skipLink = screen.getByRole('link', { name: 'דלג לתוכן המרכזי' });
     expect(skipLink).toHaveAttribute('href', '#main-content');
@@ -86,5 +86,19 @@ describe('Header & AccessibilityToolbar', () => {
     const phoneText = screen.getByText('054-493-3286');
     expect(phoneText).toHaveAttribute('dir', 'ltr');
     expect(phoneText.className).toContain('tabular-nums');
+    expect(phoneText.className).toContain('whitespace-nowrap');
+    expect(phoneText.closest('a')?.className).toContain('whitespace-nowrap');
+    expect(phoneText.closest('a')?.className).toContain('shrink-0');
+
+    const waLink = screen.getByRole('link', { name: 'וואטסאפ' });
+    expect(waLink.className).toContain('whitespace-nowrap');
+
+    const nav = screen.getByRole('navigation', { name: 'ניווט ראשי' });
+    for (const link of Array.from(nav.querySelectorAll('a'))) {
+      expect(link.className).toContain('whitespace-nowrap');
+    }
+
+    expect(screen.getByText('מעבדת שיניים טופ-טק').className).toContain('whitespace-nowrap');
+    expect(screen.getByRole('banner').firstElementChild?.className).toContain('flex-wrap');
   });
 });
